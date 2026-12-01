@@ -130,6 +130,31 @@ main{max-width:1200px;margin:26px auto 0;padding:0 20px 80px}
 .nav-btn{border:1.5px solid var(--line);background:var(--bg);color:var(--ink-2);font-size:13px;font-weight:600;padding:9px 16px;border-radius:12px;cursor:pointer;transition:.15s;max-width:46%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .nav-btn:hover{border-color:var(--primary);color:var(--primary-deep)}
 
+/* ===== 术语讲解视频 ===== */
+.vid-stage{position:relative;display:flex;justify-content:center;align-items:center;height:min(56vh,430px);
+  border-radius:16px;overflow:hidden;border:1px solid #2A2444;
+  background:radial-gradient(120% 90% at 82% 0%,#3B2A6B 0%,#221A3B 45%,#100D1C 100%)}
+.vid-box{position:relative;height:100%;aspect-ratio:9/16;border-radius:12px;overflow:hidden;background:#0E0B18;
+  box-shadow:0 12px 34px rgba(10,8,18,.5)}
+.vid-box img,.vid-box video{width:100%;height:100%;object-fit:cover;display:block}
+.vid-play{position:absolute;inset:0;border:none;padding:0;background:transparent;cursor:pointer;
+  display:flex;align-items:center;justify-content:center}
+.vid-play::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,8,18,.02),rgba(10,8,18,.42))}
+.vid-playbtn{position:relative;z-index:2;width:58px;height:58px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(135deg,var(--primary),#2563EB);color:#fff;font-size:19px;padding-left:3px;
+  box-shadow:0 8px 26px rgba(124,58,237,.55);transition:transform .16s}
+.vid-play:hover .vid-playbtn{transform:scale(1.08)}
+.vid-badge{position:absolute;right:8px;bottom:8px;z-index:2;font-size:11px;font-weight:700;color:#fff;
+  background:rgba(10,8,18,.72);padding:3px 8px;border-radius:6px;letter-spacing:.02em}
+.vid-note{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:12px;color:var(--ink-3);margin-top:8px}
+.vid-note a{color:var(--primary-deep);font-weight:600;text-decoration:none}
+.vid-note a:hover{text-decoration:underline}
+.vid-err{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;height:100%;
+  padding:20px;text-align:center;color:#CFC9E6;font-size:13px}
+.vid-err b{color:#fff;font-size:14px}
+@media(max-width:640px){.vid-stage{height:min(68vh,560px)}}
+
+
 /* ===== 自测模式 ===== */
 .flash-wrap{max-width:660px;margin:0 auto;width:100%}
 .flash-card{background:var(--surface);border-radius:22px;box-shadow:var(--shadow-lg);border:1px solid var(--line);min-height:340px;display:flex;flex-direction:column;cursor:pointer;overflow:hidden;position:relative}
@@ -324,6 +349,34 @@ const state = {q:"", cat:"all", hotOnly:false, sort:"hot"};
 const $ = s => document.querySelector(s);
 const esc = s => String(s??"");
 
+/* ---------- 术语讲解视频 ---------- */
+const VIDEO_MAP = {"llm":{"d":52},"transformer":{"d":47},"attention":{"d":48},"token":{"d":44},"context_window":{"d":48},"pretrain":{"d":46},"scaling_law":{"d":44},"params":{"d":47},"emergence":{"d":43},"hallucination":{"d":48},"temperature":{"d":43},"sampling":{"d":41},"opensource":{"d":46},"gen_vs_disc":{"d":47},"multimodal":{"d":45},"gpt":{"d":36},"bert":{"d":39},"api":{"d":35},"reasoning_model":{"d":37},"base_model":{"d":36},"finetune":{"d":33},"sft":{"d":35},"rlhf":{"d":35},"dpo":{"d":35},"lora":{"d":34},"distillation":{"d":39},"quantization":{"d":35},"longtext":{"d":35},"overfit":{"d":32},"loss":{"d":35},"gradient":{"d":38},"catastrophic":{"d":33},"deploy":{"d":38},"cpt":{"d":38},"ml":{"d":33},"supervised":{"d":38},"dl":{"d":40},"nn":{"d":35},"cnn":{"d":36},"rnn":{"d":39},"tree_models":{"d":36},"svm":{"d":35},"knn":{"d":35},"cluster":{"d":34},"features":{"d":35},"ensemble":{"d":36},"crossval":{"d":34},"collab_filter":{"d":36},"recsys":{"d":34},"nlp":{"d":40},"tokenization":{"d":34},"embedding":{"d":37},"aigc":{"d":36},"diffusion":{"d":38},"ocr":{"d":38},"asr":{"d":33},"digital_human":{"d":38},"video_gen":{"d":37},"rag":{"d":35},"vector_db":{"d":32},"retrieval":{"d":37},"rerank":{"d":37},"chunking":{"d":33},"kg":{"d":38},"grounding":{"d":36},"prompt":{"d":42},"fewshot":{"d":34},"cot":{"d":38},"system_prompt":{"d":34},"prompt_injection":{"d":37},"agent":{"d":38},"react":{"d":38},"tool_call":{"d":37},"mcp":{"d":35},"agent_skill":{"d":36},"multi_agent":{"d":36},"memory":{"d":37},"planning":{"d":37},"workflow":{"d":40},"intent":{"d":34},"multi_turn":{"d":38},"fallback":{"d":37},"agent_eval":{"d":31},"langchain":{"d":36},"supervisor":{"d":36},"confusion":{"d":42},"auc":{"d":39},"ppl":{"d":36},"bleu_rouge":{"d":36},"judge":{"d":34},"human_eval":{"d":36},"abtest":{"d":37},"benchmark":{"d":36},"offline_online_eval":{"d":36},"biz_metrics":{"d":39},"data_label":{"d":36},"observability":{"d":35},"pmf":{"d":34},"mvp":{"d":34},"coldstart":{"d":35},"biz_model":{"d":35},"pricing":{"d":33},"cost":{"d":32},"competitive":{"d":35},"data_driven":{"d":38},"priority":{"d":36},"persona":{"d":36},"rfm":{"d":36},"aarrr":{"d":34},"alignment":{"d":33},"guardrail":{"d":33},"ethics_compliance":{"d":36},"privacy":{"d":32},"bias":{"d":36},"explainability":{"d":33}};
+function fmtDur(s){const m=Math.floor(s/60),r=s%60;return m+":"+String(r).padStart(2,"0");}
+function renderTermVideo(t){
+  const v=VIDEO_MAP[t.id]; if(!v) return "";
+  return `<div class="sec vid-sec">
+    <div class="sec-t">概念动画 · ${v.d} 秒</div>
+    <div class="vid-stage">
+      <div class="vid-box" id="vidBox">
+        <img src="videos/posters/${t.id}.jpg" alt="${esc(t.name)} 概念动画封面" loading="lazy" decoding="async" width="432" height="768">
+        <button class="vid-play" onclick="playTermVideo('${t.id}')" aria-label="播放${esc(t.name)}概念动画">
+          <span class="vid-playbtn">▶</span><span class="vid-badge">${fmtDur(v.d)}</span>
+        </button>
+      </div>
+    </div>
+    <div class="vid-note"><span>竖屏动画 · 含配音与逐句字幕</span><a href="videos/${t.id}.mp4" download>下载视频</a></div>
+  </div>`;
+}
+function playTermVideo(id){
+  const box=document.getElementById("vidBox"); if(!box) return;
+  box.innerHTML='<video src="videos/'+id+'.mp4" poster="videos/posters/'+id+'.jpg" controls autoplay playsinline preload="auto"></video>';
+  const v=box.querySelector("video");
+  v.addEventListener("error",function(){
+    box.innerHTML='<div class="vid-err"><b>视频加载失败</b><span>可能是网络波动，或该术语的视频尚未上传</span>'+
+      '<a class="rel-chip" href="videos/'+id+'.mp4" target="_blank" rel="noopener">直接打开视频</a></div>';
+  });
+  const pr=v.play(); if(pr&&pr.catch) pr.catch(function(){});
+}
 function filtered(){
   let list = TERMS.slice();
   if(state.cat!=="all") list = list.filter(t=>t.cat===state.cat);
@@ -401,6 +454,7 @@ function openModal(id){
       </div>
     </div>
     <div class="modal-body">
+      ${renderTermVideo(t)}
       <div class="sec"><div class="sec-t">一句话定义</div><p class="lead">${esc(t.one)}</p></div>
       <div class="sec"><div class="sec-t">通俗理解</div><p>${esc(t.plain)}</p></div>
       <div class="sec"><div class="sec-t">面试要点</div><ol>${t.interview.map(p=>`<li>${esc(p)}</li>`).join("")}</ol></div>
@@ -416,7 +470,9 @@ function openModal(id){
   $("#overlay").classList.add("show");
   document.body.style.overflow="hidden";
 }
-function closeModal(){ $("#overlay").classList.remove("show"); document.body.style.overflow=""; curId=null; }
+function closeModal(){
+  const v=document.querySelector("#modal video"); if(v){try{v.pause();v.removeAttribute("src");v.load();}catch(e){}}
+  $("#overlay").classList.remove("show"); document.body.style.overflow=""; curId=null; }
 window.closeModal = closeModal;
 
 /* ---------- 自测模式 ---------- */
